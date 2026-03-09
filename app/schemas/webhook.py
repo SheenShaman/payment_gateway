@@ -1,5 +1,5 @@
-from pydantic import BaseModel
 from enums import ProviderStatus
+from pydantic import BaseModel
 
 
 class ProviderWebhook(BaseModel):

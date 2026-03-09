@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.redis import redis_client
 from app.models import Balance, Payment
-from app.schemas.enums import Status, ProviderStatus
+from app.schemas.enums import ProviderStatus, Status
 
 
 class WebhookService:

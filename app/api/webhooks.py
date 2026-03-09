@@ -5,10 +5,10 @@ from app.api.deps import get_db
 from app.schemas.webhook import ProviderWebhook
 from app.services.webhook_service import WebhookService
 
-router = APIRouter()
+router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
 
 
-@router.post("/webhooks/provider")
+@router.post("/provider")
 async def provider_webhook(
     payload: ProviderWebhook,
     db: AsyncSession = Depends(get_db),
