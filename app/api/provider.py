@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 from app.schemas.enums import ProviderStatus
 
-router = APIRouter(prefix="/provider", tags=["Provider"])
+router = APIRouter(prefix="/providers", tags=["Provider"])
 
 
 class ProviderPaymentCreate(BaseModel):
