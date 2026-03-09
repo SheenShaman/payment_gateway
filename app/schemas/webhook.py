@@ -1,5 +1,6 @@
-from enums import ProviderStatus
 from pydantic import BaseModel
+
+from app.schemas.enums import ProviderStatus
 
 
 class ProviderWebhook(BaseModel):

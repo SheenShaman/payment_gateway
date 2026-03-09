@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.redis import redis_client
 from app.models import Balance, Payment
-from app.schemas.enums import ProviderStatus, Status
+from app.schemas.enums import PaymentStatus, ProviderStatus
 
 
 class WebhookService:
@@ -25,19 +25,19 @@ class WebhookService:
             )
         )
         payment = result.scalar_one_or_none()
-        if payment:
+        if not payment:
             return
 
         if status == ProviderStatus.COMPLETED:
-            async with self.db.begin():
-                result = await self.db.execute(
-                    select(Balance)
-                    .where(Balance.merchant_id == payment.merchant_id)
-                    .with_for_update()
-                )
-                balance = result.scalar_one()
-                balance.amount -= payment.amount
-                payment.status = Status.SUCCESS
-        elif status == ProviderStatus.Canceled:
-            payment.status = Status.CANCELED
+            result = await self.db.execute(
+                select(Balance)
+                .where(Balance.merchant_id == payment.merchant_id)
+                .with_for_update()
+            )
+            balance = result.scalar_one()
+            balance.amount -= payment.amount
+            payment.status = PaymentStatus.SUCCESS
+            await self.db.commit()
+        elif status == ProviderStatus.CANCELED:
+            payment.status = PaymentStatus.CANCELED
             await self.db.commit()

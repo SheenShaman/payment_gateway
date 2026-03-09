@@ -1,14 +1,14 @@
 from enum import Enum
 
 
-class Status(Enum):
-    CREATED = "created"
-    PROCESSING = "processing"
-    SUCCESS = "success"
-    CANCELED = "canceled"
+class PaymentStatus(Enum):
+    CREATED = "CREATED"
+    PROCESSING = "PROCESSING"
+    SUCCESS = "SUCCESS"
+    CANCELED = "CANCELED"
 
 
 class ProviderStatus(Enum):
-    CREATED = "created"
-    COMPLETED = "completed"
-    CANCELED = "canceled"
+    CREATED = "CREATED"
+    COMPLETED = "COMPLETED"
+    CANCELED = "CANCELED"

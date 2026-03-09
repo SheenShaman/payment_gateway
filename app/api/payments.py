@@ -18,7 +18,7 @@ async def create_payment(
 ) -> PaymentResponse:
     service = PaymentService(db)
 
-    payment = service.create_payment(
+    payment = await service.create_payment(
         merchant_id=merchant.id,
         external_invoice_id=payload.external_invoice_id,
         amount=payload.amount,
