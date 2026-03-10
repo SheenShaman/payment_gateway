@@ -9,4 +9,5 @@ class Merchant(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String)
-    api_token: Mapped[str] = mapped_column(String, unique=True)
+    api_token: Mapped[str] = mapped_column(String, unique=True, nullable=False)
+    api_secret: Mapped[str] = mapped_column(String, nullable=False)
