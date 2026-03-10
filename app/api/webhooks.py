@@ -5,7 +5,7 @@ from app.api.deps import get_db
 from app.schemas.webhook import ProviderWebhook
 from app.services.webhook_service import WebhookService
 
-router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
+router = APIRouter(prefix="/api/v1/webhooks")
 
 
 @router.post("/provider")

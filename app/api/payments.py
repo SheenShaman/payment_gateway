@@ -7,14 +7,14 @@ from app.models.merchant import Merchant
 from app.schemas import PaymentCreate, PaymentResponse
 from app.services.payment_service import PaymentService
 
-router = APIRouter(prefix="/payments", tags=["Payments"])
+router = APIRouter(prefix="/api/v1/payments")
 
 
 @router.post("/create", response_model=PaymentResponse)
 async def create_payment(
     payload: PaymentCreate,
-    db: AsyncSession = Depends(get_db),
     merchant: Merchant = Depends(get_current_merchant),
+    db: AsyncSession = Depends(get_db),
 ) -> PaymentResponse:
     service = PaymentService(db)
 

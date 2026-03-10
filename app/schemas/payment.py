@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 class PaymentCreate(BaseModel):
     external_invoice_id: str
-    amount: float
+    amount: Decimal
 
 
 class PaymentResponse(BaseModel):
@@ -13,3 +13,4 @@ class PaymentResponse(BaseModel):
     external_invoice_id: str
     amount: Decimal
     status: str
+    provider_payment_id: str
