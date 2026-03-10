@@ -7,7 +7,9 @@ authors = ["SheenShaman"]
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.18.4",
+    "asgi-lifespan>=2.1.0",
     "asyncpg>=0.31.0",
+    "fakeredis>=2.34.1",
     "fastapi>=0.135.1",
     "httpx>=0.28.1",
     "pydantic>=2.12.5",
@@ -17,6 +19,7 @@ dependencies = [
     "redis>=7.3.0",
     "ruff>=0.15.5",
     "sqlalchemy>=2.0.48",
+    "testcontainers>=4.14.1",
     "uvicorn>=0.41.0",
 ]
 
@@ -27,4 +30,4 @@ exclude = ["venv", ".venv", "migrations", "__pycache__"]
 
 [tool.ruff.lint]
 select = ["E", "F", "C", "B", "I"]
-ignore = ["E203"]
+ignore = ["E203", "B008"]
