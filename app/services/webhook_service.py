@@ -37,7 +37,7 @@ class WebhookService:
             balance = result.scalar_one()
             balance.amount -= payment.amount
             payment.status = PaymentStatus.SUCCESS
-            await self.db.commit()
+            await self.db.flush()
         elif status == ProviderStatus.CANCELED:
             payment.status = PaymentStatus.CANCELED
-            await self.db.commit()
+            await self.db.flush()

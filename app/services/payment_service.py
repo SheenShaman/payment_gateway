@@ -35,7 +35,6 @@ class PaymentService:
         )
         if existing_payment:
             raise HTTPException(status_code=400, detail="Payment duplicate")
-
         async with merchant_lock(str(merchant_id)):
             query = (
                 select(Balance)
@@ -54,7 +53,7 @@ class PaymentService:
             )
 
             self.db.add(payment)
-            await self.db.commit()
+            await self.db.flush()
             await self.db.refresh(payment)
         try:
             provider_response = await self.provider.create_payment(
@@ -64,9 +63,9 @@ class PaymentService:
             )
             payment.provider_payment_id = provider_response["id"]
             payment.status = PaymentStatus.PROCESSING
-            await self.db.commit()
+            await self.db.flush()
             return payment
         except Exception as e:
             payment.status = PaymentStatus.CANCELED
-            await self.db.commit()
+            await self.db.flush()
             raise e

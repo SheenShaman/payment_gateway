@@ -16,8 +16,5 @@ async def one_by_api_key(
     service = MerchantService(db)
     merchant = await service.get_merchant(api_token=api_token)
     if not merchant:
-        raise HTTPException(
-            status_code=404,
-            detail="Merchant not found"
-        )
+        raise HTTPException(status_code=404, detail="Merchant not found")
     return merchant
