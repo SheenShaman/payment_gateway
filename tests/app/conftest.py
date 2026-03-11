@@ -1,5 +1,4 @@
 from contextlib import asynccontextmanager
-from decimal import Decimal
 
 import pytest
 from alembic.config import Config
@@ -14,8 +13,7 @@ from alembic import command
 from app.api.deps import get_db
 from app.config import settings
 from app.main import app
-from app.models import Balance, Merchant
-from tests.factories import MerchantFactory, PaymentFactory
+from tests.factories import BalanceFactory, MerchantFactory, PaymentFactory
 
 engine = create_async_engine(
     settings.TEST_DB_URL, future=True, poolclass=NullPool
@@ -104,20 +102,10 @@ def mock_provider(monkeypatch):
 @pytest.fixture
 async def merchant(db):
     merchant = MerchantFactory()
-    await db.execute(
-        Merchant.__table__.insert().values(
-            id=merchant.id,
-            name=merchant.name,
-            api_token=merchant.api_token,
-            api_secret=merchant.api_secret,
-        )
-    )
-    await db.execute(
-        Balance.__table__.insert().values(
-            merchant_id=merchant.id,
-            amount=Decimal(100),
-        )
-    )
+    db.add(merchant)
+    await db.flush()
+    balance = BalanceFactory(merchant_id=merchant.id)
+    db.add(balance)
     await db.flush()
     return merchant
 

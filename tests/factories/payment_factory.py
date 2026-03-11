@@ -10,8 +10,7 @@ class PaymentFactory(factory.Factory):
     class Meta:
         model = Payment
 
-    id = factory.Sequence(lambda n: n + 1)
-    merchant_id = factory.Sequence(lambda n: n + 1)
+    merchant_id = None
     external_invoice_id = factory.Faker("uuid4")
     provider_payment_id = factory.Faker("uuid4")
     amount = factory.LazyFunction(lambda: Decimal("10.00"))
