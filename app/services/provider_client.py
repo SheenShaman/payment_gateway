@@ -1,6 +1,8 @@
-import uuid
 import asyncio
+import uuid
+
 import httpx
+
 from app.config import settings
 
 

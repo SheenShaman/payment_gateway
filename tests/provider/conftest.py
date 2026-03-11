@@ -1,5 +1,5 @@
 import pytest
-from httpx import AsyncClient, ASGITransport
+from httpx import ASGITransport, AsyncClient
 
 from provider.main import app
 
@@ -9,7 +9,6 @@ async def client():
     transport = ASGITransport(app=app)
 
     async with AsyncClient(
-        transport=transport,
-        base_url="http://test"
+        transport=transport, base_url="http://test"
     ) as client:
         yield client

@@ -1,13 +1,14 @@
-from fastapi import Request, HTTPException
 from decimal import Decimal
+
+from fastapi import HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
+from app.core.redis import merchant_lock
 from app.models import Balance, Payment
 from app.schemas.enums import PaymentStatus
 from app.services.provider_client import ProviderClient
-from app.core.redis import merchant_lock
-from app.config import settings
 
 
 class PaymentService:

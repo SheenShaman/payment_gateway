@@ -1,10 +1,12 @@
 from decimal import Decimal
 
 from sqlalchemy import (
+    Enum as SQLEnum,
+)
+from sqlalchemy import (
     ForeignKey,
     Numeric,
     String,
-    Enum as SQLEnum,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
